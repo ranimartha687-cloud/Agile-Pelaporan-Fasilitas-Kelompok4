@@ -86,14 +86,14 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage });
 
-/* =========================
+=========================
    HOME
 ========================= */
 app.get("/", (req, res) => {
     res.redirect("/login.html");
 });
 
-/* =========================
+=========================
    LOGIN
 ========================= */
 app.post("/login", (req, res) => {
