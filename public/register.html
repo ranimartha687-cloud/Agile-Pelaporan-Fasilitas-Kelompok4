@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Register FixCampus</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #2563eb
+    );
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    padding:20px;
+}
+
+.card{
+    background:#fff;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    animation:fadeIn .6s ease;
+}
+
+.logo{
+    width:80px;
+    height:80px;
+    margin:auto;
+    margin-bottom:20px;
+    border-radius:50%;
+    background:#2563eb;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:32px;
+}
+
+h2{
+    text-align:center;
+    color:#1e293b;
+}
+
+.subtitle{
+    text-align:center;
+    color:#64748b;
+    margin-top:8px;
+    margin-bottom:30px;
+    font-size:14px;
+}
+
+.input-group{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.input-group i{
+    position:absolute;
+    top:15px;
+    left:15px;
+    color:#64748b;
+}
+
+input{
+    width:100%;
+    padding:14px 14px 14px 45px;
+    border:1px solid #dbeafe;
+    border-radius:12px;
+    outline:none;
+    transition:.3s;
+}
+
+input:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,.15);
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#2563eb;
+    color:white;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+.loading{
+    display:none;
+    text-align:center;
+    margin-top:15px;
+    color:#2563eb;
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    font-size:14px;
+    color:#64748b;
+}
+
+.footer a{
+    color:#2563eb;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.footer a:hover{
+    text-decoration:underline;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="logo">
+<i class="fa-solid fa-user-plus"></i>
+</div>
+
+<h2>Daftar Akun</h2>
+
+<div class="subtitle">
+Buat akun baru untuk menggunakan FixCampus
+</div>
+
+<div class="input-group">
+<i class="fa-solid fa-user"></i>
+<input type="text" id="nama" placeholder="Nama Lengkap">
+</div>
+
+<div class="input-group">
+<i class="fa-solid fa-id-card"></i>
+<input type="text" id="username" placeholder="Username">
+</div>
+
+<div class="input-group">
+<i class="fa-solid fa-lock"></i>
+<input type="password" id="password" placeholder="Password">
+</div>
+
+<div class="input-group">
+<i class="fa-solid fa-lock"></i>
+<input type="password" id="konfirmasi" placeholder="Konfirmasi Password">
+</div>
+
+<button onclick="register()">
+<i class="fa-solid fa-user-plus"></i>
+&nbsp; Daftar
+</button>
+
+<div class="loading" id="loading">
+Sedang membuat akun...
+</div>
+
+<div class="footer">
+Sudah punya akun?
+<a href="login.html">Login di sini</a>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+async function register(){
+
+    const nama=document.getElementById("nama").value.trim();
+    const username=document.getElementById("username").value.trim();
+    const password=document.getElementById("password").value.trim();
+    const konfirmasi=document.getElementById("konfirmasi").value.trim();
+
+    if(!nama || !username || !password || !konfirmasi){
+        alert("Semua data harus diisi.");
+        return;
+    }
+
+    if(password!==konfirmasi){
+        alert("Konfirmasi password tidak sesuai.");
+        return;
+    }
+
+    document.getElementById("loading").style.display="block";
+
+    try{
+
+        const response=await fetch("/register",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                nama,
+                username,
+                password
+            })
+
+        });
+
+        const data=await response.json();
+
+        document.getElementById("loading").style.display="none";
+
+        alert(data.message);
+
+        if(data.success){
+
+            window.location.href="login.html";
+
+        }
+
+    }catch(err){
+
+        document.getElementById("loading").style.display="none";
+
+        alert("Server tidak merespon.");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

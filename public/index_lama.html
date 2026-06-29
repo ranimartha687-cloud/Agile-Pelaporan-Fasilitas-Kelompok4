@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FixCampus - Sistem Pelaporan Kerusakan Fasilitas</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1">
+            FixCampus
+        </span>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+        <div class="card-header">
+            <h4>Form Pelaporan Kerusakan</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form id="formLaporan" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label>Nama Pelapor</label>
+                    <input type="text" name="nama" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Lokasi Kerusakan</label>
+                    <input type="text" name="lokasi" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Kategori</label>
+                    <select name="kategori" class="form-control">
+                        <option>Listrik</option>
+                        <option>Bangunan</option>
+                        <option>Furniture</option>
+                        <option>Internet</option>
+                        <option>Laboratorium</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>Deskripsi Kerusakan</label>
+                    <textarea name="deskripsi" class="form-control" rows="4"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label>Foto Bukti</label>
+                    <input type="file" name="foto" class="form-control">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Kirim Laporan
+                </button>
+
+                <button type="button"
+                        onclick="loadLaporan()"
+                        class="btn btn-success">
+                    Tampilkan Laporan
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="card shadow mt-4">
+        <div class="card-header">
+            <h4>Daftar Laporan</h4>
+        </div>
+
+        <div class="card-body">
+            <div id="hasil"></div>
+        </div>
+    </div>
+<div class="card shadow mt-4">
+    <div class="card-header bg-dark text-white">
+        <h4>Panel Admin</h4>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <input
+                    type="text"
+                    id="adminUser"
+                    class="form-control"
+                    placeholder="Username Admin">
+            </div>
+
+            <div class="col-md-6">
+                <input
+                    type="password"
+                    id="adminPass"
+                    class="form-control"
+                    placeholder="Password Admin">
+            </div>
+        </div>
+
+        <button
+            class="btn btn-primary"
+            onclick="loginAdmin()">
+            Login Admin
+        </button>
+
+        <hr>
+
+        <div id="adminPanel" style="display:none">
+
+            <h5>Dashboard Admin</h5>
+
+            <div class="mb-3">
+                <span class="badge bg-primary">
+                    Total Laporan:
+                    <span id="totalLaporan">0</span>
+                </span>
+            </div>
+
+            <div id="adminData"></div>
+
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("formLaporan")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    const response = await fetch("/laporan",{
+        method:"POST",
+        body:formData
+    });
+
+    const result = await response.text();
+
+    alert(result);
+
+    this.reset();
+
+    loadLaporan();
+});
+
+async function loadLaporan(){
+
+    const response = await fetch("/laporan");
+
+    const data = await response.json();
+
+    let html = "";
+
+    if(data.length === 0){
+        html = "<p>Belum ada laporan.</p>";
+    }
+
+    data.forEach(item=>{
+
+        html += `
+        <div class="card mb-3">
+
+            <div class="card-body">
+
+                <h5>${item.nama}</h5>
+
+                <p><b>Lokasi:</b> ${item.lokasi}</p>
+
+                <p><b>Kategori:</b> ${item.kategori}</p>
+
+                <p><b>Status:</b>
+                    <span class="badge bg-warning text-dark">
+                        ${item.status}
+                    </span>
+                </p>
+
+                <p>${item.deskripsi}</p>
+
+                ${
+                    item.foto
+                    ? `<img src="/uploads/${item.foto}" width="250">`
+                    : ""
+                }
+
+            </div>
+
+        </div>
+        `;
+    });
+
+    document.getElementById("hasil").innerHTML = html;
+}
+
+loadLaporan();
+
+</script>
+
+</body>
+</html>

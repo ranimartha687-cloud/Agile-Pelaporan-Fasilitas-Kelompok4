@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login FixCampus</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #2563eb
+    );
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    padding:20px;
+}
+
+.card{
+
+    background:#fff;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.25);
+
+    animation:fadeIn .6s ease;
+}
+
+.logo{
+
+    width:80px;
+    height:80px;
+    border-radius:50%;
+
+    background:#2563eb;
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:32px;
+
+    margin:auto;
+    margin-bottom:20px;
+}
+
+h2{
+    text-align:center;
+    color:#1e293b;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#64748b;
+    margin-bottom:30px;
+    font-size:14px;
+}
+
+.input-group{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.input-group i{
+
+    position:absolute;
+    top:15px;
+    left:15px;
+
+    color:#64748b;
+}
+
+input{
+
+    width:100%;
+    padding:14px 14px 14px 45px;
+
+    border:1px solid #dbeafe;
+    border-radius:12px;
+
+    outline:none;
+    transition:.3s;
+}
+
+input:focus{
+
+    border-color:#2563eb;
+
+    box-shadow:
+    0 0 0 4px rgba(37,99,235,.15);
+}
+
+button{
+
+    width:100%;
+    border:none;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    background:#2563eb;
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+button:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+}
+
+.footer{
+
+    text-align:center;
+    margin-top:20px;
+
+    font-size:13px;
+    color:#64748b;
+}
+
+.loading{
+
+    display:none;
+    text-align:center;
+    margin-top:15px;
+    color:#2563eb;
+}
+
+.register{
+
+    text-align:center;
+    margin-top:18px;
+    font-size:14px;
+    color:#64748b;
+
+}
+
+.register a{
+
+    color:#2563eb;
+    text-decoration:none;
+    font-weight:600;
+    transition:.3s;
+
+}
+
+.register a:hover{
+
+    color:#1d4ed8;
+    text-decoration:underline;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <h2>FixCampus</h2>
+
+        <div class="subtitle">
+            Sistem Keluhan dan Pelaporan Fasilitas
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input
+                type="text"
+                id="username"
+                placeholder="Username">
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input
+                type="password"
+                id="password"
+                placeholder="Password">
+        </div>
+
+        <button onclick="login()">
+    Login
+</button>
+
+<div class="loading" id="loading">
+    Memproses login...
+</div>
+
+<div class="register">
+    Belum punya akun?
+    <a href="register.html">Daftar Sekarang</a>
+</div>
+
+<div class="footer">
+    © 2026 FixCampus
+</div>
+
+    </div>
+
+</div>
+
+<script>
+
+async function login(){
+
+    const username =
+    document.getElementById("username").value;
+
+    const password =
+    document.getElementById("password").value;
+
+    if(!username || !password){
+
+        alert("Lengkapi username dan password");
+        return;
+    }
+
+    document.getElementById("loading")
+    .style.display="block";
+
+    try{
+
+        const response = await fetch("/login",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                username,
+                password
+            })
+        });
+
+        const data = await response.json();
+
+        if(!response.ok || !data.success){
+
+            alert("Username atau password salah");
+
+            document.getElementById("loading")
+            .style.display="none";
+
+            return;
+        }
+
+        localStorage.setItem(
+            "username",
+            data.username
+        );
+
+        localStorage.setItem(
+            "role",
+            data.role
+        );
+
+        if(data.role === "admin"){
+
+    window.location.href =
+    "/dashboard-admin.html";
+
+}else{
+
+    window.location.href =
+    "/dashboard-user.html";
+
+}
+    }catch(error){
+
+        alert("Server tidak merespon");
+
+        console.log(error);
+    }
+
+    document.getElementById("loading")
+    .style.display="none";
+}
+
+</script>
+
+</body>
+</html>
+

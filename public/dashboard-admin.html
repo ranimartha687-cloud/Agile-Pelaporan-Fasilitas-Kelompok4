@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Admin FixCampus</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+display:flex;
+background:
+linear-gradient(
+135deg,
+#0f172a,
+#1e293b,
+#334155
+);
+min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:260px;
+height:100vh;
+background:#0f172a;
+color:white;
+position:fixed;
+padding:25px;
+}
+
+.logo{
+font-size:24px;
+font-weight:bold;
+margin-bottom:40px;
+}
+
+.sidebar a{
+display:block;
+padding:14px;
+margin-bottom:10px;
+border-radius:12px;
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+.sidebar a:hover{
+background:#1e293b;
+}
+
+/* MAIN */
+
+.main{
+margin-left:260px;
+width:100%;
+padding:30px;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.header h1{
+    color:#f8fafc;
+    font-size:40px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-shadow:0 4px 10px rgba(0,0,0,.35);
+}
+
+.admin-box{
+background:white;
+padding:12px 18px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+padding:25px;
+border-radius:20px;
+color:white;
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.card h2{
+margin-top:10px;
+font-size:32px;
+}
+
+.blue{
+background:linear-gradient(135deg,#2563eb,#3b82f6);
+}
+
+.orange{
+background:linear-gradient(135deg,#ea580c,#fb923c);
+}
+
+.green{
+background:linear-gradient(135deg,#16a34a,#22c55e);
+}
+
+/* SEARCH */
+
+/* SEARCH */
+
+.search-box{
+background:white;
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.filter-row{
+display:flex;
+gap:15px;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.filter-row input{
+flex:1;
+min-width:300px;
+padding:14px;
+border:1px solid #ddd;
+border-radius:12px;
+}
+
+.filter-row select{
+width:180px;
+padding:14px;
+border:1px solid #ddd;
+border-radius:12px;
+}
+
+/* TABLE */
+
+.table-box{
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#eff6ff;
+color:#1e40af;
+}
+
+th,td{
+padding:14px;
+text-align:left;
+border-bottom:1px solid #eee;
+}
+
+tr:hover{
+background:#f8fafc;
+}
+
+/* BADGE */
+
+.badge{
+padding:6px 12px;
+border-radius:30px;
+font-size:12px;
+font-weight:bold;
+}
+
+.dilaporkan{
+background:#fee2e2;
+color:#dc2626;
+}
+
+.diproses{
+background:#fef3c7;
+color:#d97706;
+}
+
+.selesai{
+background:#dcfce7;
+color:#16a34a;
+}
+
+/* BUTTON */
+
+select{
+padding:8px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+.btn-delete{
+padding:8px 12px;
+border:none;
+border-radius:8px;
+background:#ef4444;
+color:white;
+cursor:pointer;
+margin-left:5px;
+}
+
+.btn-delete:hover{
+background:#dc2626;
+}
+
+.logout{
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+<i class="fa-solid fa-shield-halved"></i>
+FixCampus
+</div>
+
+<a href="#dashboard">
+    <i class="fa-solid fa-chart-line"></i>
+    Dashboard
+</a>
+
+<a href="#laporan">
+    <i class="fa-solid fa-file-lines"></i>
+    Laporan
+</a>
+
+<a class="logout" onclick="logout()">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+</div>
+
+<div class="main">
+
+<div id="dashboard">
+    <div class="header">
+
+<h1>Dashboard Admin</h1>
+
+<div class="admin-box">
+👤 Admin
+</div>
+
+</div>
+
+<div class="cards">
+
+<div class="card blue">
+<p>Total Laporan</p>
+<h2 id="total">0</h2>
+</div>
+
+<div class="card orange">
+<p>Diproses</p>
+<h2 id="diproses">0</h2>
+</div>
+
+<div class="card green">
+<p>Selesai</p>
+<h2 id="selesai">0</h2>
+</div>
+
+</div>
+
+</div>
+
+<div id="laporan">
+
+<div class="search-box">
+
+<input
+type="text"
+id="search"
+placeholder="Cari ID, Nama, atau Kategori..."
+onkeyup="filterLaporan()">
+
+<br><br>
+
+<select id="kategoriFilter" onchange="filterLaporan()">
+    <option value="">Semua Kategori</option>
+    <option value="Jalan">Jalan</option>
+    <option value="Lampu Jalan">Listrik</option>
+    <option value="Kebersihan">Kebersihan</option>
+    <option value="Drainase">Drainase</option>
+    <option value="Gedung">Gedung</option>
+    <option value="Fasilitas Umum">Fasilitas Umum</option>
+</select>
+
+<select id="lokasiFilter" onchange="filterLaporan()">
+    <option value="">Semua Lokasi</option>
+    <option value="Gedung A">Gedung A</option>
+    <option value="Gedung B">Gedung B</option>
+    <option value="Gedung C">Gedung C</option>
+    <option value="Parkiran">Parkiran</option>
+    <option value="Laboratorium">Laboratorium</option>
+    <option value="Toilet">Toilet</option>
+</select>
+
+</div>
+
+<div class="table-box">
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Nama</th>
+<th>Kategori</th>
+<th>Lokasi</th>
+<th>Status</th>
+<th>Aksi</th>
+</tr>
+</thead>
+
+<tbody id="laporanBody"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let semuaData=[];
+
+loadLaporan();
+
+async function loadLaporan(){
+
+const res=await fetch("/laporan");
+semuaData=await res.json();
+
+renderTable(semuaData);
+
+}
+
+function renderTable(data){
+
+let html="";
+let diproses=0;
+let selesai=0;
+
+data.forEach(item=>{
+
+if(item.status==="Diproses") diproses++;
+if(item.status==="Selesai") selesai++;
+
+let badge="";
+
+if(item.status==="Dilaporkan"){
+badge=`<span class="badge dilaporkan">Dilaporkan</span>`;
+}
+
+if(item.status==="Diproses"){
+badge=`<span class="badge diproses">Diproses</span>`;
+}
+
+if(item.status==="Selesai"){
+badge=`<span class="badge selesai">Selesai</span>`;
+}
+
+html+=`
+<tr>
+
+<td>${item.id}</td>
+
+<td>${item.nama}</td>
+
+<td>${item.kategori}</td>
+
+<td>${item.lokasi}</td>
+
+<td>${badge}</td>
+
+<td>
+
+<select onchange="ubahStatus(${item.id},this.value)">
+<option>Pilih</option>
+<option>Dilaporkan</option>
+<option>Diproses</option>
+<option>Selesai</option>
+</select>
+
+<button
+class="btn-delete"
+onclick="hapus(${item.id})">
+Hapus
+</button>
+
+</td>
+
+</tr>
+`;
+});
+
+laporanBody.innerHTML=html;
+
+document.getElementById("total").innerText=data.length;
+document.getElementById("diproses").innerText=diproses;
+document.getElementById("selesai").innerText=selesai;
+
+}
+
+function filterLaporan(){
+
+    const keyword =
+    document.getElementById("search")
+    .value
+    .toLowerCase()
+    .trim();
+
+    const kategori =
+    document.getElementById("kategoriFilter").value;
+
+    const lokasi =
+    document.getElementById("lokasiFilter").value;
+
+    const hasil = semuaData.filter(item=>{
+
+        const cocokKeyword =
+            keyword === "" ||
+            item.id.toString().includes(keyword) ||
+            item.nama.toLowerCase().includes(keyword) ||
+            item.kategori.toLowerCase().includes(keyword) ||
+            item.lokasi.toLowerCase().includes(keyword);
+
+        const cocokKategori =
+            kategori === "" ||
+            item.kategori === kategori;
+
+        const cocokLokasi =
+            lokasi === "" ||
+            item.lokasi === lokasi;
+
+        return cocokKeyword && cocokKategori && cocokLokasi;
+
+    });
+
+    renderTable(hasil);
+
+}
+
+async function ubahStatus(id,status){
+
+if(status==="Pilih") return;
+
+await fetch(`/laporan/${id}/status`,{
+
+method:"PUT",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+status
+})
+
+});
+
+loadLaporan();
+
+}
+
+async function hapus(id){
+
+if(!confirm("Yakin hapus laporan?"))
+return;
+
+await fetch(`/laporan/${id}`,{
+method:"DELETE"
+});
+
+loadLaporan();
+
+}
+
+function logout(){
+
+localStorage.clear();
+
+window.location.href="/login.html";
+
+}
+
+</script>
+
+</div>
+
+</div>
+
+</body>
+</html>
